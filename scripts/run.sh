@@ -1,1 +1,1 @@
-nix-build && ./result/bin/hello
+nix-build && ./result/bin/app

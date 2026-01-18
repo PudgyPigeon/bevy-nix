@@ -3,8 +3,15 @@
 with pkgs; 
 
 mkShell rec {
-  # inputsFrom = [ app ];
   nativeBuildInputs = dependencies.nativeBuild;
-  buildInputs = dependencies.bevyBuild;
+  buildInputs =
+    dependencies.bevyBuild
+    ++ [
+      pkgs.rustc
+      pkgs.cargo
+      pkgs.rust-analyzer
+      pkgs.rustfmt
+      pkgs.clippy
+    ];
   LD_LIBRARY_PATH = lib.makeLibraryPath buildInputs;
 }
