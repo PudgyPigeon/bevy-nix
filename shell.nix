@@ -1,6 +1,6 @@
-{ pkgs, package, ... }:
+{ pkgs, app, ... }:
 pkgs.mkShell {
-  inputsFrom = [ package ];
+  inputsFrom = [ app ];
   buildInputs = with pkgs; [
     rust-analyzer
     rustfmt
