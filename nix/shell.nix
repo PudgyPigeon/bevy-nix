@@ -1,12 +1,10 @@
-{ pkgs, app, ... }:
+{ pkgs, app, dependencies, ... }:
 
-pkgs.mkShell {
+with pkgs; 
+
+mkShell rec {
   # inputsFrom = [ app ];
-  buildInputs = with pkgs; [
-    rustc 
-    cargo
-    rust-analyzer
-    rustfmt
-    clippy
-  ];
+  nativeBuildInputs = dependencies.nativeBuild;
+  buildInputs = dependencies.bevyBuild;
+  LD_LIBRARY_PATH = lib.makeLibraryPath buildInputs;
 }

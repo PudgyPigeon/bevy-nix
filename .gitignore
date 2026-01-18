@@ -1,0 +1,6 @@
+# Nix build outputs (symlinks)
+result
+result-*
+
+# Rust build artifacts
+rust/app/target
