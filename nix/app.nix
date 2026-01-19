@@ -1,4 +1,4 @@
-{ pkgs, dependencies, ... }:
+{ pkgs, dependencies, src, ... }:
 
 pkgs.rustPlatform.buildRustPackage {
   pname = "app";
@@ -7,6 +7,7 @@ pkgs.rustPlatform.buildRustPackage {
   nativeBuildInputs = dependencies.nativeBuild;
   buildInputs = dependencies.bevyBuild;
 
-  src = ../rust/app;
-  cargoLock.lockFile = ../rust/app/Cargo.lock;
+  inherit src;
+  
+  cargoLock.lockFile = "${src}/Cargo.lock";
 } 

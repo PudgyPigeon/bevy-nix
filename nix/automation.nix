@@ -1,62 +1,59 @@
-{ pkgs, app }:
+{ pkgs, app, src, ... }:
 
 let 
-  # --- Shared Colors & Setup ---
   setup-env = ''
+    set -e 
+    # --- ANSI Color Codes (Enhanced) ---
+    # Regular
     RED='\033[0;31m'
     GREEN='\033[0;32m'
+    YELLOW='\033[0;33m'
     BLUE='\033[0;34m'
-    YELLOW='\033[1;33m'
-    NC='\033[0m'
+    PURPLE='\033[0;35m'
+    CYAN='\033[0;36m'
 
+    # Bold (Better for Headers)
+    BOLD='\033[1m'
+    B_WHITE='\033[1;37m'
+    B_CYAN='\033[1;36m'
+
+    # Functional Colors
+    GRAY='\033[0;90m'
+    NC='\033[0m' # No Color
+    
     START_TIME=$SECONDS
     trap 'echo -e "\n💥 ''${RED}Pipeline failed after $(( SECONDS - START_TIME ))s''${NC}"; exit 1' ERR
   '';
 
-  common-ci = ''
-    set -e 
-    trap 'echo -e "💥 ''${RED}Pipeline failed after $(( SECONDS - START_TIME ))s''${NC}"' ERR
-
-    START_TIME=$SECONDS
-    
-    echo "--------------------------------------------------"
-    echo "🎮 BEVY PROJECT: LOCAL CI & DEV RUNNER"
-    echo "--------------------------------------------------"
-
-    # ANSI Color codes
-    YELLOW='\033[1;33m'
-    RED='\033[0;31m'
-    GREEN='\033[0;32m'
-    BLUE='\033[0;34m'
-    NC='\033[0m'
-
+  common-ci = ''    
     echo -e "''${YELLOW}▶ Starting Local CI Pipeline...''${NC}"
 
     echo -e "🎨 ''${BLUE}[1/4] Running rustfmt...''${NC}"
-    ${pkgs.rustfmt}/bin/cargo-fmt fmt --manifest-path rust/app/Cargo.toml
+    ${pkgs.rustfmt}/bin/cargo-fmt fmt --manifest-path ${src}/Cargo.toml
 
-    echo -e "🔍  ''${BLUE}[2/4] Running Clippy...''${NC}"
-    ${pkgs.clippy}/bin/cargo-clippy clippy --manifest-path rust/app/Cargo.toml -- -D warnings
+    echo -e "🔍 ''${BLUE}[2/4] Running Clippy...''${NC}"
+    ${pkgs.clippy}/bin/cargo-clippy clippy --manifest-path ${src}/Cargo.toml -- -D warnings
 
     echo -e "🧪🏗️ ''${BLUE}[3/4] Running Unit Tests...''${NC}"
-    ${pkgs.cargo}/bin/cargo test --manifest-path rust/app/Cargo.toml
+    ${pkgs.cargo}/bin/cargo test --manifest-path ${src}/Cargo.toml
 
     ELAPSED=$(( SECONDS - START_TIME ))
     echo -e "✅ ''${GREEN}CI Passed in ''${ELAPSED}s''${NC}"
   '';
 
   dev-script = pkgs.writeShellScriptBin "dev" ''
-    set -e
+    echo "--------------------------------------------------"
+    echo "🎮 BEVY PROJECT: LOCAL CI & DEV RUNNER"
+    echo "--------------------------------------------------"
+    ${setup-env}
     ${common-ci}
 
     echo -e "🚀 ''${YELLOW}[4/4] Launching Bevy App...''${NC}"
     ${pkgs.cargo}/bin/cargo run \
-        --manifest-path rust/app/Cargo.toml \
+        --manifest-path ${src}/Cargo.toml \
         --features bevy/dynamic_linking
-
   '';
-  # test-build
-  # prod-build
+
 in
 {
   inherit dev-script;
