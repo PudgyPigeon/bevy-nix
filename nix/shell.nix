@@ -1,9 +1,11 @@
-{ pkgs, app, dependencies, ... }:
+{ pkgs, app, dependencies, dev-script, ... }:
 
-with pkgs; 
+pkgs.mkShell rec {
+  nativeBuildInputs = dependencies.nativeBuild ++ [
+    dev-script
+    pkgs.cargo-watch
+  ];
 
-mkShell rec {
-  nativeBuildInputs = dependencies.nativeBuild;
   buildInputs =
     dependencies.bevyBuild
     ++ [
@@ -13,5 +15,13 @@ mkShell rec {
       pkgs.rustfmt
       pkgs.clippy
     ];
-  LD_LIBRARY_PATH = lib.makeLibraryPath buildInputs;
+
+  LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath buildInputs;
+  
+  shellHook = ''
+      echo "--------------------------------------------------"
+      echo "✅ Bevy Development Environment Loaded"
+      echo "💡 Type 'dev' to run your Local CI + App"
+      echo "--------------------------------------------------"
+    '';
 }
