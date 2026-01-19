@@ -34,8 +34,12 @@ let
     echo -e "🔍 ''${BLUE}[2/4] Running Clippy...''${NC}"
     ${pkgs.clippy}/bin/cargo-clippy clippy --manifest-path ${src}/Cargo.toml -- -D warnings
 
-    echo -e "🧪🏗️ ''${BLUE}[3/4] Running Unit Tests...''${NC}"
-    ${pkgs.cargo}/bin/cargo test --manifest-path ${src}/Cargo.toml
+    if [ "$ENV" = "dev" ]; then
+        echo "Skipping tests in dev environment..."
+      else
+        echo -e "🧪🏗️ ''${BLUE}[3/4] Running Unit Tests...''${NC}"
+        ${pkgs.cargo}/bin/cargo test --manifest-path ${src}/Cargo.toml
+      fi
 
     ELAPSED=$(( SECONDS - START_TIME ))
     echo -e "✅ ''${GREEN}CI Passed in ''${ELAPSED}s''${NC}"
@@ -45,9 +49,9 @@ let
     echo "--------------------------------------------------"
     echo "🎮 BEVY PROJECT: LOCAL CI & DEV RUNNER"
     echo "--------------------------------------------------"
+    ENV="dev"
     ${setup-env}
     ${common-ci}
-
     echo -e "🚀 ''${YELLOW}[4/4] Launching Bevy App...''${NC}"
     ${pkgs.cargo}/bin/cargo run \
         --manifest-path ${src}/Cargo.toml \
