@@ -35,7 +35,7 @@ let
     ${pkgs.clippy}/bin/cargo-clippy clippy --manifest-path ${src}/Cargo.toml -- -D warnings
 
     if [ "$ENV" = "dev" ]; then
-        echo "Skipping tests in dev environment..."
+        echo -e "🧪🏗️ ''${BLUE}[3/4] Skipping tests in dev environment...''${NC}"
       else
         echo -e "🧪🏗️ ''${BLUE}[3/4] Running Unit Tests...''${NC}"
         ${pkgs.cargo}/bin/cargo test --manifest-path ${src}/Cargo.toml

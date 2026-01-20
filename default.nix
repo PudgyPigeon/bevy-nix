@@ -16,10 +16,7 @@ let
   
   # 5. The Shell
   # We pass dev-script explicitly from the automation set
-  shell = pkgs.callPackage ./nix/shell.nix { 
-    inherit app dependencies; 
-    dev-script = automation.dev-script; # This maps the script to the shell input
-  };
+  shell = pkgs.callPackage ./nix/shell.nix { inherit app dependencies; dev-script = automation.dev-script; };
 in
 {
   inherit app shell;
