@@ -32,7 +32,7 @@ let
     echo -e "🎨 ''${B_CYAN}[1/5] Running rustfmt...''${NC}"
     ${pkgs.rustfmt}/bin/cargo-fmt fmt --manifest-path ${toString cargoPath}/Cargo.toml
 
-    echo -e "🏗️  ''${B_CYAN}[2/5] Running Clippy...''${NC}"
+    echo -e "🏗️ ''${B_CYAN}[2/5] Running Clippy...''${NC}"
     ${pkgs.clippy}/bin/cargo-clippy clippy --manifest-path ${toString cargoPath}/Cargo.toml -- -D warnings
 
     if [ "$ENV" = "dev" ]; then
@@ -60,7 +60,7 @@ let
     echo -e "🚀 ''${B_GREEN}[5/5] Launching Bevy App...''${NC}"
     ${pkgs.cargo}/bin/cargo run \
         --manifest-path ${toString cargoPath}/Cargo.toml \
-        --features bevy/dynamic_linking
+        --features dev-features
   '';
 
 in
