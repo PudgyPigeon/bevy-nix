@@ -1,18 +1,19 @@
 let
-  # 1. Standard Imports
+  # 1. Import NixPkgs and Overlay custom packages we want to inject into shells as well
   nixpkgs = import ./nix/nixpkgs.nix;
+  # overlays = import ./nix/overlays;
   pkgs = import nixpkgs {};
-
+     
   # 2. Dependencies (System libs, Bevy deps)
   dependencies = import ./nix/packages.nix { inherit pkgs; };
 
   # 3. The App Derivation
-  cargoPath = "rust/app";
-  app = pkgs.callPackage ./nix/app.nix { inherit dependencies; src = cargoPath; };
+  cargoPath = ./rust/app;
+  app = pkgs.callPackage ./nix/app.nix { inherit dependencies; cargoPath = cargoPath; };
 
   # 4. Automation (Pass pkgs and app here)
   # This imports the file and immediately calls the function with the args
-  automation = import ./nix/automation.nix { inherit pkgs app; src = cargoPath; };
+  automation = import ./nix/automation.nix { inherit pkgs app; cargoPath = cargoPath; };
   
   # 5. The Shell
   # We pass dev-script explicitly from the automation set

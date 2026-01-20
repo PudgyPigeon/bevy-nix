@@ -1,4 +1,4 @@
-{ pkgs, app, src, ... }:
+{ pkgs, app, cargoPath, ... }:
 
 let 
   setup-env = ''
@@ -29,16 +29,16 @@ let
     echo -e "''${YELLOW}▶ Starting Local CI Pipeline...''${NC}"
 
     echo -e "🎨 ''${BLUE}[1/4] Running rustfmt...''${NC}"
-    ${pkgs.rustfmt}/bin/cargo-fmt fmt --manifest-path ${src}/Cargo.toml
+    ${pkgs.rustfmt}/bin/cargo-fmt fmt --manifest-path ${toString cargoPath}/Cargo.toml
 
     echo -e "🔍 ''${BLUE}[2/4] Running Clippy...''${NC}"
-    ${pkgs.clippy}/bin/cargo-clippy clippy --manifest-path ${src}/Cargo.toml -- -D warnings
+    ${pkgs.clippy}/bin/cargo-clippy clippy --manifest-path ${toString cargoPath}/Cargo.toml -- -D warnings
 
     if [ "$ENV" = "dev" ]; then
         echo -e "🧪🏗️ ''${BLUE}[3/4] Skipping tests in dev environment...''${NC}"
       else
         echo -e "🧪🏗️ ''${BLUE}[3/4] Running Unit Tests...''${NC}"
-        ${pkgs.cargo}/bin/cargo test --manifest-path ${src}/Cargo.toml
+        ${pkgs.cargo}/bin/cargo test --manifest-path ${toString cargoPath}/Cargo.toml
       fi
 
     ELAPSED=$(( SECONDS - START_TIME ))
@@ -54,7 +54,7 @@ let
     ${common-ci}
     echo -e "🚀 ''${YELLOW}[4/4] Launching Bevy App...''${NC}"
     ${pkgs.cargo}/bin/cargo run \
-        --manifest-path ${src}/Cargo.toml \
+        --manifest-path ${toString cargoPath}/Cargo.toml \
         --features bevy/dynamic_linking
   '';
 

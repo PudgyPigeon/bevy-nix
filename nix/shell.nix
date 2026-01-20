@@ -14,6 +14,7 @@ pkgs.mkShell rec {
       pkgs.rust-analyzer
       pkgs.rustfmt
       pkgs.clippy
+      # pkgs.secretscan
     ];
 
   LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath buildInputs;
