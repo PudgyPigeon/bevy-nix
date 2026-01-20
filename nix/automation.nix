@@ -16,6 +16,7 @@ let
     BOLD='\033[1m'
     B_WHITE='\033[1;37m'
     B_CYAN='\033[1;36m'
+    B_GREEN='\033[1;32m'
 
     # Functional Colors
     GRAY='\033[0;90m'
@@ -28,18 +29,22 @@ let
   common-ci = ''    
     echo -e "''${YELLOW}▶ Starting Local CI Pipeline...''${NC}"
 
-    echo -e "🎨 ''${BLUE}[1/4] Running rustfmt...''${NC}"
+    echo -e "🎨 ''${B_CYAN}[1/5] Running rustfmt...''${NC}"
     ${pkgs.rustfmt}/bin/cargo-fmt fmt --manifest-path ${toString cargoPath}/Cargo.toml
 
-    echo -e "🔍 ''${BLUE}[2/4] Running Clippy...''${NC}"
+    echo -e "🏗️  ''${B_CYAN}[2/5] Running Clippy...''${NC}"
     ${pkgs.clippy}/bin/cargo-clippy clippy --manifest-path ${toString cargoPath}/Cargo.toml -- -D warnings
 
     if [ "$ENV" = "dev" ]; then
-        echo -e "🧪🏗️ ''${BLUE}[3/4] Skipping tests in dev environment...''${NC}"
+        echo -e "🧪 ''${B_CYAN}[3/5] Skipping tests in dev environment...''${NC}"
       else
-        echo -e "🧪🏗️ ''${BLUE}[3/4] Running Unit Tests...''${NC}"
+        echo -e "🧪 ''${B_CYAN}[3/5] Running Unit Tests...''${NC}"
         ${pkgs.cargo}/bin/cargo test --manifest-path ${toString cargoPath}/Cargo.toml
       fi
+
+    echo -e "🔍 ''${B_CYAN}[4/5] Running SecretScout...''${NC}"
+    secretscout protect
+    secretscout detect
 
     ELAPSED=$(( SECONDS - START_TIME ))
     echo -e "✅ ''${GREEN}CI Passed in ''${ELAPSED}s''${NC}"
@@ -52,7 +57,7 @@ let
     ENV="dev"
     ${setup-env}
     ${common-ci}
-    echo -e "🚀 ''${YELLOW}[4/4] Launching Bevy App...''${NC}"
+    echo -e "🚀 ''${B_GREEN}[5/5] Launching Bevy App...''${NC}"
     ${pkgs.cargo}/bin/cargo run \
         --manifest-path ${toString cargoPath}/Cargo.toml \
         --features bevy/dynamic_linking

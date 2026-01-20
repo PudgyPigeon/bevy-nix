@@ -19,3 +19,9 @@ In root directory, type this and then press enter in terminal:
 ```
 dev # That's it!
 ```
+
+
+### To build your overlay
+```
+nix-build '<nixpkgs>' -A secretscout --arg overlays '(import ./nix/overlays/default.nix)' --show-trace
+```

@@ -1,8 +1,8 @@
 let
   # 1. Import NixPkgs and Overlay custom packages we want to inject into shells as well
   nixpkgs = import ./nix/nixpkgs.nix;
-  # overlays = import ./nix/overlays;
-  pkgs = import nixpkgs {};
+  overlays = import ./nix/overlays/default.nix;
+  pkgs = import nixpkgs { overlays = overlays; };
      
   # 2. Dependencies (System libs, Bevy deps)
   dependencies = import ./nix/packages.nix { inherit pkgs; };

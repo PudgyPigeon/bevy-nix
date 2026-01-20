@@ -1,3 +1,3 @@
 [
-  import ./secretscout.nix
+  (import ./secretscout.nix)
 ]

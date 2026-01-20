@@ -1,6 +1,7 @@
 # Nix build outputs (symlinks)
 result
 result-*
+results.sarif
 
 # Rust build artifacts
 rust/app/target

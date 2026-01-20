@@ -14,7 +14,7 @@ pkgs.mkShell rec {
       pkgs.rust-analyzer
       pkgs.rustfmt
       pkgs.clippy
-      # pkgs.secretscan
+      pkgs.secretscout # This is an overlay
     ];
 
   LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath buildInputs;
