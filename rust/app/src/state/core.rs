@@ -10,6 +10,7 @@ pub enum AppState {
     Splash, // Startup Screens and logos
     Title,    // Menu to enter new game or settings etc
     Gameplay, // Enter the game
+    ShutDown, // ShutDown
 }
 
 #[derive(States, Default, Debug, Clone, Copy, Eq, PartialEq, Hash)]
@@ -22,6 +23,7 @@ pub enum MenuState {
 }
 
 pub struct StatePlugin;
+
 impl Plugin for StatePlugin {
     fn build(&self, app: &mut App) {
         app.init_state::<AppState>();

@@ -5,3 +5,4 @@ results.sarif
 
 # Rust build artifacts
 rust/app/target
+target

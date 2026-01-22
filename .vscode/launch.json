@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Rust App",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/rust/app/target/debug/app",
+            "cwd": "${workspaceFolder}/rust/app",
+            "args": [],
+            "env": {
+                "LD_LIBRARY_PATH": "${workspaceFolder}/rust/app/target/debug/deps"
+            }
+        }
+    ]
+}

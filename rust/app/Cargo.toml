@@ -4,11 +4,14 @@ version = "0.0.1"
 edition = "2024"
 
 [dependencies]
-bevy = { version="0.18.0" }
+bevy = "0.18.0"
 
 [features]
-dev-features = ["bevy/dynamic_linking", "bevy/wayland", "bevy/x11"]
+dev-features = ["bevy/dynamic_linking", "bevy/wayland", "bevy/x11", "bevy/jpeg"]
 
+#####################################################
+# Optimizations
+#####################################################
 # Enable a small amount of optimization in the dev profile.
 [profile.dev]
 opt-level = 1
