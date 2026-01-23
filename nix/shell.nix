@@ -20,6 +20,8 @@ pkgs.mkShell rec {
   LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath buildInputs;
   
   shellHook = ''
+      export LD_LIBRARY_PATH=/run/opengl-driver/lib:$LD_LIBRARY_PATH
+      
       echo "--------------------------------------------------"
       echo "✅ Bevy Development Environment Loaded"
       echo "💡 Type 'dev' to run your Local CI + App"
