@@ -1,4 +1,4 @@
-use crate::state::AppState;
+use crate::state::GameState;
 use bevy::prelude::*;
 
 pub struct SplashPlugin;
@@ -11,8 +11,8 @@ struct SplashTimer(Timer);
 
 impl Plugin for SplashPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(OnEnter(AppState::Splash), splash_setup)
-            .add_systems(Update, countdown.run_if(in_state(AppState::Splash)));
+        app.add_systems(OnEnter(GameState::Splash), splash_setup)
+            .add_systems(Update, countdown.run_if(in_state(GameState::Splash)));
     }
 }
 
@@ -20,7 +20,7 @@ fn splash_setup(mut commands: Commands, asset_server: Res<AssetServer>) {
     let icon = asset_server.load("branding/icon.jpg");
 
     commands.spawn((
-        DespawnOnExit(AppState::Splash),
+        DespawnOnExit(GameState::Splash),
         Node {
             align_items: AlignItems::Center,
             justify_content: JustifyContent::Center,
@@ -42,11 +42,11 @@ fn splash_setup(mut commands: Commands, asset_server: Res<AssetServer>) {
 }
 
 fn countdown(
-    mut next_state: ResMut<NextState<AppState>>,
+    mut next_state: ResMut<NextState<GameState>>,
     time: Res<Time>,
     mut timer: ResMut<SplashTimer>,
 ) {
     if timer.tick(time.delta()).just_finished() {
-        next_state.set(AppState::Title);
+        next_state.set(GameState::TitleScreen);
     }
 }

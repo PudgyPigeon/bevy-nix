@@ -5,27 +5,28 @@ use bevy::prelude::*;
 // Enum that will be used as a global state for the game
 // TitleScreen is set as default initialization
 #[derive(Clone, Copy, Default, Eq, PartialEq, Debug, Hash, States)]
-pub enum AppState {
+pub enum GameState {
     #[default]
     Splash, // Startup Screens and logos
-    Title,    // Menu to enter new game or settings etc
-    Gameplay, // Enter the game
-    ShutDown, // ShutDown
+    TitleScreen, // Menu to enter new game or settings etc
+    Gameplay,    // Enter the game
+    ShutDown,    // ShutDown
 }
 
 #[derive(States, Default, Debug, Clone, Copy, Eq, PartialEq, Hash)]
 pub enum MenuState {
     #[default]
     Disabled, // No menu is showing
-    Pause,         // The standard Pause screen (Resume, Settings, Quit)
-    MainSettings,  // Settings opened from the Main Menu
-    PauseSettings, // Settings opened from inside the Game
+    MainMenu, // Root main menu/title screen
+    Settings,
+    SettingsDisplay,
+    SettingsSound,
 }
 
-pub struct StatePlugin;
+pub struct GameStatePlugin;
 
-impl Plugin for StatePlugin {
+impl Plugin for GameStatePlugin {
     fn build(&self, app: &mut App) {
-        app.init_state::<AppState>();
+        app.init_state::<GameState>();
     }
 }

@@ -1,13 +1,18 @@
 { pkgs, dependencies, cargoPath, ... }:
 
-pkgs.rustPlatform.buildRustPackage {
-  pname = "app";
-  version = "0.1.0";
+let
+    rustPlatform = pkgs.makeRustPlatform {
+      cargo = dependencies.rustToolChain;
+      rustc = dependencies.rustToolChain;
+    };
+in
+  pkgs.rustPlatform.buildRustPackage {
+    pname = "bevy-nix";
+    version = "0.0.1";
 
-  nativeBuildInputs = dependencies.nativeBuild;
-  buildInputs = dependencies.bevyBuild;
+    nativeBuildInputs = dependencies.nativeBuild;
+    buildInputs = dependencies.bevyBuild;
 
-  src = cargoPath;
-  
-  cargoLock.lockFile = "${cargoPath}/Cargo.lock";
-}   
+    src = cargoPath;
+    cargoLock.lockFile = "${cargoPath}/Cargo.lock";
+  }   

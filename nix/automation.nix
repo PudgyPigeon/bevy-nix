@@ -1,6 +1,8 @@
-{ pkgs, app, cargoPath, ... }:
+{ pkgs, app, dependencies, cargoPath, ... }:
 
 let 
+  rustToolChain = dependencies.rustToolChain;
+
   setup-env = ''
     set -e 
     # --- ANSI Color Codes (Enhanced) ---
@@ -30,16 +32,16 @@ let
     echo -e "''${YELLOW}▶ Starting Local CI Pipeline...''${NC}"
 
     echo -e "🎨 ''${B_CYAN}[1/5] Running rustfmt...''${NC}"
-    ${pkgs.rustfmt}/bin/cargo-fmt fmt --manifest-path ${toString cargoPath}/Cargo.toml
+    ${rustToolChain}/bin/cargo-fmt fmt --manifest-path ${toString cargoPath}/Cargo.toml
 
     echo -e "🏗️ ''${B_CYAN}[2/5] Running Clippy...''${NC}"
-    ${pkgs.clippy}/bin/cargo-clippy clippy --manifest-path ${toString cargoPath}/Cargo.toml -- -D warnings
+    ${rustToolChain}/bin/cargo-clippy clippy --manifest-path ${toString cargoPath}/Cargo.toml -- -D warnings
 
     if [ "$ENV" = "dev" ]; then
         echo -e "🧪 ''${B_CYAN}[3/5] Skipping tests in dev environment...''${NC}"
       else
         echo -e "🧪 ''${B_CYAN}[3/5] Running Unit Tests...''${NC}"
-        ${pkgs.cargo}/bin/cargo test --manifest-path ${toString cargoPath}/Cargo.toml
+        ${rustToolChain}/bin/cargo test --manifest-path ${toString cargoPath}/Cargo.toml
       fi
 
     echo -e "🔍 ''${B_CYAN}[4/5] Running SecretScout...''${NC}"
@@ -58,7 +60,7 @@ let
     ${setup-env}
     ${common-ci}
     echo -e "🚀 ''${B_GREEN}[5/5] Launching Bevy App...''${NC}"
-    ${pkgs.cargo}/bin/cargo run \
+    ${rustToolChain}/bin/cargo run \
         --manifest-path ${toString cargoPath}/Cargo.toml \
         --features dev-features
   '';
